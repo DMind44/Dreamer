@@ -16,14 +16,18 @@ public class InputManager : ScriptableObject
     public event UnityAction InteractEvent;
     public event UnityAction<Vector2> LookEvent;
 
-    private InputAction _moveAction, _jumpAction, _interactAction, _lookAction;
+    public event UnityAction SwitchEvent;
+
+    private InputAction _moveAction, _jumpAction, _interactAction, _lookAction, _switchAction;
 
     private void OnEnable()
     {
+        Debug.Log("OnEnable");
         _moveAction = inputActionAsset.FindAction("Move");
         _jumpAction = inputActionAsset.FindAction("Jump");
         _interactAction = inputActionAsset.FindAction("Interact");
         _lookAction = inputActionAsset.FindAction("Look");
+        _switchAction = inputActionAsset.FindAction("Switch");
 
         _moveAction.started += OnMove;
         _moveAction.performed += OnMove;
@@ -40,15 +44,21 @@ public class InputManager : ScriptableObject
         _lookAction.started += OnLook;
         _lookAction.performed += OnLook;
         _lookAction.canceled += OnLook;
+        
+        _switchAction.started += OnSwitch;
+        _switchAction.performed += OnSwitch;
+        _switchAction.canceled += OnSwitch;
 
         _moveAction.Enable();
         _jumpAction.Enable();
         _interactAction.Enable();
         _lookAction.Enable();
+        _switchAction.Enable();
     }
 
     private void OnDisable()
     {
+        Debug.Log("OnDisable");
         _moveAction.started -= OnMove;
         _moveAction.performed -= OnMove;
         _moveAction.canceled -= OnMove;
@@ -61,14 +71,19 @@ public class InputManager : ScriptableObject
         _interactAction.performed -= OnInteract;
         _interactAction.canceled -= OnInteract;
 
-        _lookAction.started -= OnMove;
-        _lookAction.performed -= OnMove;
-        _lookAction.canceled -= OnMove;
+        _lookAction.started -= OnLook;
+        _lookAction.performed -= OnLook;
+        _lookAction.canceled -= OnLook;
+        
+        _switchAction.started -= OnSwitch;
+        _switchAction.performed -= OnSwitch;
+        _switchAction.canceled -= OnSwitch;
         
         _moveAction.Disable();
         _jumpAction.Disable();
         _interactAction.Disable();
         _lookAction.Disable();
+        _switchAction.Disable();
     }
 
     private void OnMove(InputAction.CallbackContext context)
@@ -99,7 +114,11 @@ public class InputManager : ScriptableObject
 
     private void OnLook(InputAction.CallbackContext context)
     {
-        MoveEvent?.Invoke(context.ReadValue<Vector2>());
+        LookEvent?.Invoke(context.ReadValue<Vector2>());
     }
 
+    private void OnSwitch(InputAction.CallbackContext context)
+    {
+        SwitchEvent?.Invoke();
+    }
 }
