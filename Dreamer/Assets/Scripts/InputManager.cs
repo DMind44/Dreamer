@@ -22,7 +22,6 @@ public class InputManager : ScriptableObject
 
     private void OnEnable()
     {
-        Debug.Log("OnEnable");
         _moveAction = inputActionAsset.FindAction("Move");
         _jumpAction = inputActionAsset.FindAction("Jump");
         _interactAction = inputActionAsset.FindAction("Interact");
@@ -58,7 +57,6 @@ public class InputManager : ScriptableObject
 
     private void OnDisable()
     {
-        Debug.Log("OnDisable");
         _moveAction.started -= OnMove;
         _moveAction.performed -= OnMove;
         _moveAction.canceled -= OnMove;
